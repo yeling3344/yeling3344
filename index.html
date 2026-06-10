@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园小站 - 大学生的身边管家</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 网站图标 正式建站可选 -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="top">
+        <h1>校园小站</h1>
+        <p>大学生的身边管家 | 一站式校园便民互助平台</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html" class="active">首页</a>
+        <a href="service.html">跑腿服务</a>
+        <a href="trade.html">二手交易</a>
+        <a href="resource.html">资料共享</a>
+        <a href="notice.html">便民公告</a>
+        <a href="about.html">项目介绍</a>
+        <a href="login.html">登录/注册</a>
+        <a href="user.html">个人中心</a>
+        <a href="seller.html">商家中心</a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>平台简介</h2>
+            <p>校园小站是扎根本校的一站式互助平台，主打小、轻、近服务理念。覆盖代取快递、代买餐食、教材交易、闲置互换、学习资料、失物招领、宿舍报修等全场景服务。</p>
+            <button class="btn" onclick="openPopup('ruleMask')">查看平台使用规则</button>
+        </div>
+
+        <div class="card">
+            <h2>核心服务（点击查看详情）</h2>
+            <div class="func-list">
+                <div class="func-item" onclick="showAlert('代取快递：解决上课外出无法取件难题')">代取快递</div>
+                <div class="func-item" onclick="showAlert('代买餐食：省去食堂排队时间')">代买餐食</div>
+                <div class="func-item" onclick="showAlert('资料打印：紧急文档快速输出')">资料打印</div>
+                <div class="func-item" onclick="showAlert('二手教材：低价循环，节约开支')">二手教材</div>
+                <div class="func-item" onclick="showAlert('闲置交换：物品再利用，绿色环保')">闲置交换</div>
+                <div class="func-item" onclick="showAlert('学习资料：课件、真题、笔记免费共享')">学习资料</div>
+                <div class="func-item" onclick="showAlert('失物招领：互帮互助，找回遗失物品')">失物招领</div>
+                <div class="func-item" onclick="showAlert('宿舍报修：快速上报故障，及时维修')">宿舍报修</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>最新动态</h2>
+            <div class="task-item">1. 跑腿任务：代取快递，报酬2元</div>
+            <div class="task-item">2. 二手出售：大一公共课教材全套</div>
+            <div class="task-item">3. 失物招领：操场捡到校园卡一张</div>
+        </div>
+
+        <div class="card">
+            <h2>使用说明</h2>
+            <p>✅ 列表浏览、信息查看 无需登录</p>
+            <p>🔒 发布任务、上传资料、接单、咨询、个人/商家中心 需登录账号</p>
+            <button class="btn" onclick="location.href='login.html'">立即登录</button>
+        </div>
+    </div>
+
+    <div class="mask" id="ruleMask">
+        <div class="popup">
+            <h3>平台使用规则</h3>
+            <p>1. 仅限本校在校学生注册使用</p>
+            <p>2. 所有交易自愿进行，文明互助</p>
+            <p>3. 禁止发布虚假、违规、广告信息</p>
+            <p>4. 线下交易请注意人身与财产安全</p>
+            <br>
+            <button class="btn" onclick="showRule()">查看平台使用规则</button>
+
+<div class="func-list">
+    <button class="btn" onclick="service_daiqu()">代取快递</button>
+    <button class="btn" onclick="service_daimai()">代买餐食</button>
+    <button class="btn" onclick="service_print()">资料打印</button>
+    <button class="btn" onclick="service_exchange()">闲置交换</button>
+    <button class="btn" onclick="service_study()">学习资料</button>
+    <button class="btn" onclick="service_lost()">失物招领</button>
+</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        校园小站 © 2026 大学生创业项目 版权所有
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

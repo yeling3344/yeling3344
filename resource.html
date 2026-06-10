@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习资料共享 - 校园小站</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="top">
+        <h1>校园小站</h1>
+        <p>学习资料免费共享专区</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">首页</a>
+        <a href="service.html">跑腿服务</a>
+        <a href="trade.html">二手交易</a>
+        <a href="resource.html" class="active">资料共享</a>
+        <a href="notice.html">便民公告</a>
+        <a href="about.html">项目介绍</a>
+        <a href="login.html">登录/注册</a>
+        <a href="user.html">个人中心</a>
+        <a href="seller.html">商家中心</a>
+    </div>
+
+    <div class="container">
+        <div class="auth-tip">🔒 上传资料 需要登录账号</div>
+
+        <div class="card">
+            <h2>上传学习资料</h2>
+            <div class="form-item">
+                <label>资料名称：</label>
+                <input type="text" id="uploadName" placeholder="请输入资料名称">
+            </div>
+            <div class="form-item">
+                <label>选择文件：</label>
+                <input type="file">
+            </div>
+            <button class="btn" onclick="uploadFile()">确认上传</button>
+        </div>
+
+        <div class="card">
+            <h2>精品学习资料（点击下载）</h2>
+            <div id="fileList">
+                <div class="file-item" onclick="downloadFile('大一全科目专业课课件')">大一全科目专业课课件</div>
+                <div class="file-item" onclick="downloadFile('期末考试真题合集')">期末考试真题合集</div>
+                <div class="file-item" onclick="downloadFile('英语四级复习笔记')">英语四级复习笔记</div>
+                <div class="file-item" onclick="downloadFile('计算机一级题库')">计算机一级题库</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">校园小站 © 2026 版权所有</div>
+    <script src="script.js"></script>
+</body>
+</html>

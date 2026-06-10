@@ -1,0 +1,340 @@
+/* 全局样式重置 & 基础美化 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: "Microsoft Yahei", "微软雅黑", Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+    /* 全局渐变背景 - 主美化项 */
+    background: linear-gradient(120deg, #e8f0fe 0%, #f0f5ff 50%, #f7f9ff 100%);
+    background-attachment: fixed; /* 背景固定，滚动不偏移 */
+}
+
+a {
+    text-decoration: none;
+    color: #333;
+}
+
+ul, ol, li {
+    list-style: none;
+}
+
+input, select, textarea, button {
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+/* 头部标题栏 - 渐变+阴影美化 */
+.top {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #ffffff;
+    padding: 35px 0;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.top h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+.top p {
+    font-size: 17px;
+    opacity: 0.92;
+}
+
+/* 导航栏 - 磨砂玻璃+渐变 现代风格 */
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px); /* 磨砂玻璃 */
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+.nav a {
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+    padding: 18px 0;
+    transition: all 0.35s ease;
+    position: relative;
+}
+.nav a:hover,
+.nav a.active {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #fff;
+}
+
+/* 主体容器 */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+/* 卡片模块 - 圆角+多层阴影+悬浮动效（核心美化） */
+.card {
+    background-color: #ffffff;
+    border-radius: 16px; /* 大圆角更柔和 */
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    transition: all 0.35s ease;
+    border: 1px solid rgba(230, 236, 248, 0.8);
+}
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.15);
+}
+.card h2 {
+    font-size: 21px;
+    color: #2563eb;
+    margin-bottom: 18px;
+    border-left: 5px solid #3b82f6;
+    padding-left: 12px;
+    font-weight: 500;
+}
+
+/* 功能图标列表 */
+.func-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 22px;
+}
+.func-item {
+    width: 22%;
+    min-width: 120px;
+    text-align: center;
+    padding: 22px 15px;
+    background: linear-gradient(145deg, #f8faff, #f0f4fc);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    border: 1px solid #e6ecf8;
+}
+.func-item:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #fff;
+    transform: scale(1.03);
+}
+
+/* 表单通用样式 */
+.form-item {
+    margin: 16px 0;
+}
+.form-item label {
+    display: inline-block;
+    width: 100px;
+    font-weight: 500;
+    color: #444;
+}
+input, select, textarea {
+    padding: 10px 12px;
+    width: 320px;
+    border: 1px solid #d1d9e8;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: #fbfdff;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    background: #fff;
+}
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+/* 渐变按钮 - 全局按钮美化 */
+.btn {
+    display: inline-block;
+    padding: 10px 26px;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(59, 130, 246, 0.2);
+}
+.btn:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(59, 130, 246, 0.25);
+}
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+.btn-disable {
+    background: #b8c2d1;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none !important;
+}
+
+/* 列表项 */
+.task-item, .goods-item, .msg-item, .file-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #edf1f9;
+}
+.file-item {
+    cursor: pointer;
+    transition: color 0.25s;
+}
+.file-item:hover {
+    color: #2563eb;
+}
+
+/* 页脚美化 */
+.footer {
+    text-align: center;
+    padding: 35px;
+    color: #64748b;
+    margin-top: 60px;
+    border-top: 1px solid rgba(224, 230, 242, 0.7);
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* 弹窗遮罩 & 弹窗美化 */
+.mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.55);
+    display: none;
+    z-index: 999;
+    backdrop-filter: blur(2px);
+}
+.popup {
+    width: 440px;
+    background-color: #fff;
+    padding: 35px;
+    border-radius: 16px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+}
+.popup h3 {
+    color: #2563eb;
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+/* 错误提示文字 */
+.tips {
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+}
+
+/* 登录注册模块 美化 */
+.login-wrap {
+    width: 440px;
+    margin: 65px auto;
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    border: 1px solid #e6ecf8;
+}
+.tab-bar {
+    display: flex;
+    background: #f8faff;
+}
+.tab-item {
+    flex: 1;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 16px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: 0.3s;
+}
+.tab-item.active {
+    color: #2563eb;
+    border-bottom: 3px solid #3b82f6;
+    background: #fff;
+}
+.login-box, .reg-box {
+    padding: 32px;
+    display: none;
+}
+.login-box.active, .reg-box.active {
+    display: block;
+}
+.input-item {
+    margin: 20px 0;
+}
+.input-item input {
+    width: 100%;
+    padding: 13px 12px;
+    border-radius: 8px;
+}
+.sub-btn {
+    width: 100%;
+    padding: 13px;
+    font-size: 16px;
+    margin-top: 12px;
+    border-radius: 8px;
+}
+.tip-text {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* 权限提示 */
+.auth-tip {
+    color: #ef4444;
+    font-size: 14px;
+    margin: 12px 0;
+    padding-left: 8px;
+}
+
+/* 移动端自适应（上线必备，优化手机端显示） */
+@media (max-width: 768px) {
+    .nav a {
+        flex-basis: 33%;
+        padding: 15px 0;
+    }
+    .func-item {
+        width: 45%;
+    }
+    input, select, textarea {
+        width: 100%;
+    }
+    .login-wrap {
+        width: 92%;
+    }
+    .popup {
+        width: 92%;
+        padding: 25px;
+    }
+    .top h1 {
+        font-size: 28px;
+    }
+    .container {
+        margin: 30px auto;
+    }
+    .card {
+        padding: 20px;
+    }
+}
