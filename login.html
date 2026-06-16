@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>登录/注册 - 校园小站</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
     <div class="top">
-        <h1>校园小站</h1>
+        <h1>🏫 校园小站</h1>
         <p>账号登录 & 新用户注册</p>
     </div>
-
     <div class="nav">
         <a href="index.html">首页</a>
         <a href="service.html">跑腿服务</a>
@@ -24,41 +22,21 @@
         <a href="user.html">个人中心</a>
         <a href="seller.html">商家中心</a>
     </div>
-
     <div class="login-wrap">
-        <div class="tab-bar">
-            <div class="tab-item active" onclick="switchTab('login')">账号登录</div>
-            <div class="tab-item" onclick="switchTab('register')">新用户注册</div>
-        </div>
-
+        <div class="tab-bar"><div class="tab-item active" onclick="switchTab('login')">账号登录</div><div class="tab-item" onclick="switchTab('register')">新用户注册</div></div>
         <div class="login-box active" id="loginBox">
-            <div class="input-item">
-                <input type="text" id="loginUser" placeholder="请输入账号/学号">
-            </div>
-            <div class="input-item">
-                <input type="password" id="loginPwd" placeholder="请输入密码">
-            </div>
-            <div class="tips" id="loginTip"></div>
+            <div class="input-item"><input type="text" id="loginUser" placeholder="请输入账号/学号"></div>
+            <div class="input-item"><input type="password" id="loginPwd" placeholder="请输入密码"></div>
             <button class="btn sub-btn" onclick="userLogin()">立即登录</button>
-            <div class="tip-text">没有账号？点击上方「新用户注册」</div>
+            <div class="tip-text">测试账号：stu001 / 123456</div>
         </div>
-
         <div class="reg-box" id="regBox">
-            <div class="input-item">
-                <input type="text" id="regUser" placeholder="设置登录账号（建议填写学号）">
-            </div>
-            <div class="input-item">
-                <input type="password" id="regPwd" placeholder="设置密码（至少6位）">
-            </div>
-            <div class="input-item">
-                <input type="password" id="regPwd2" placeholder="再次输入密码">
-            </div>
-            <div class="tips" id="regTip"></div>
+            <div class="input-item"><input type="text" id="regUser" placeholder="设置登录账号"></div>
+            <div class="input-item"><input type="password" id="regPwd" placeholder="设置密码（至少6位）"></div>
+            <div class="input-item"><input type="password" id="regPwd2" placeholder="再次输入密码"></div>
             <button class="btn sub-btn" onclick="userRegister()">完成注册</button>
-            <div class="tip-text">已有账号？点击上方「账号登录」</div>
         </div>
     </div>
-
     <div class="footer">校园小站 © 2026 版权所有</div>
     <script src="script.js"></script>
 </body>

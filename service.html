@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>跑腿服务 - 校园小站</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
     <div class="top">
-        <h1>校园小站</h1>
+        <h1>🏫 校园小站</h1>
         <p>跑腿互助服务专区</p>
     </div>
-
     <div class="nav">
         <a href="index.html">首页</a>
         <a href="service.html" class="active">跑腿服务</a>
@@ -20,65 +18,25 @@
         <a href="resource.html">资料共享</a>
         <a href="notice.html">便民公告</a>
         <a href="about.html">项目介绍</a>
-        <a href="login.html">登录/注册</a>
         <a href="user.html">个人中心</a>
         <a href="seller.html">商家中心</a>
     </div>
-
     <div class="container">
-        <div class="auth-tip">🔒 发布任务、立即接单 需要登录账号</div>
-
         <div class="card">
-            <h2>发布跑腿任务</h2>
-            <form id="taskForm">
-                <div class="form-item">
-                    <label>任务类型：</label>
-                    <select id="taskType">
-                        <option value="代取快递">代取快递</option>
-                        <option value="代买餐食">代买餐食</option>
-                        <option value="代排队">代排队</option>
-                        <option value="临时帮忙">临时帮忙</option>
-                    </select>
-                </div>
-                <div class="form-item">
-                    <label>任务报酬：</label>
-                    <input type="text" id="taskMoney" placeholder="例：2元、3元">
-                    <div class="tips" id="taskTip"></div>
-                </div>
-                <div class="form-item">
-                    <label>任务描述：</label>
-                    <textarea id="taskDesc" placeholder="填写地点、时间、具体要求"></textarea>
-                </div>
-                <div class="form-item">
-                    <button type="button" class="btn" onclick="submitTask()">提交发布</button>
-                </div>
-            </form>
+            <h2>📝 发布跑腿任务</h2>
+            <div class="form-group"><label>任务类型</label><select id="taskType"><option>代取快递</option><option>代买餐食</option><option>代排队</option><option>临时帮忙</option></select></div>
+            <div class="form-group"><label>报酬金额（元）</label><input id="taskMoney" type="number" step="0.5" placeholder="例：2"></div>
+            <div class="form-group"><label>详细描述</label><textarea id="taskDesc" rows="3" placeholder="填写地点、时间、具体要求..."></textarea></div>
+            <div class="form-group"><label>联系方式</label><input id="taskContact" placeholder="微信/QQ/手机号（选填）"></div>
+            <button class="btn" onclick="submitTask()">✅ 发布任务</button>
         </div>
-
         <div class="card">
-            <h2>全部跑腿任务（公开浏览）</h2>
-            <div id="taskList">
-                <div class="task-item">
-                    <p>任务类型：代取快递 | 报酬：2元</p>
-                    <p>任务描述：西区快递站，送至3号宿舍楼</p>
-                    <button class="btn btn-sm" onclick="takeTask()">立即接单</button>
-                </div>
-                <div class="task-item">
-                    <p>任务类型：代买餐食 | 报酬：3元</p>
-                    <p>任务描述：食堂一楼，送至教学楼2楼</p>
-                    <button class="btn btn-sm" onclick="takeTask()">立即接单</button>
-                </div>
-            </div>
+            <h2>📋 最新跑腿任务</h2>
+            <div class="filter-bar"><button class="filter-btn active" onclick="filterTasks('all')">全部</button><button class="filter-btn" onclick="filterTasks('进行中')">进行中</button><button class="filter-btn" onclick="filterTasks('已完成')">已完成</button></div>
+            <div id="taskList" class="task-list"></div>
         </div>
-
-        <div class="card">
-            <h2>服务规则</h2>
-            <p>1. 仅限本校学生发单、接单，学号认证后方可参与</p>
-            <p>2. 平台每单抽取0.3~0.5元服务费</p>
-            <p>3. 建议当面完成交易，保障双方权益</p>
-        </div>
+        <div class="card"><h2>📖 服务规则</h2><p>1. 仅限本校学生发单、接单</p><p>2. 平台每单抽取小额服务费</p><p>3. 建议当面完成交易</p></div>
     </div>
-
     <div class="footer">校园小站 © 2026 版权所有</div>
     <script src="script.js"></script>
 </body>

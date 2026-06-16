@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>便民公告 - 校园小站</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
     <div class="top">
-        <h1>校园小站</h1>
+        <h1>🏫 校园小站</h1>
         <p>失物招领 & 宿舍报修</p>
     </div>
-
     <div class="nav">
         <a href="index.html">首页</a>
         <a href="service.html">跑腿服务</a>
@@ -20,44 +18,24 @@
         <a href="resource.html">资料共享</a>
         <a href="notice.html" class="active">便民公告</a>
         <a href="about.html">项目介绍</a>
-        <a href="login.html">登录/注册</a>
         <a href="user.html">个人中心</a>
         <a href="seller.html">商家中心</a>
     </div>
-
     <div class="container">
-        <div class="auth-tip">🔒 发布信息、联系对方 需要登录账号</div>
-
         <div class="card">
-            <h2>发布失物/招领/报修信息</h2>
-            <div class="form-item">
-                <textarea id="lostInput" placeholder="填写物品、丢失/捡拾地点、联系方式"></textarea>
-                <div class="tips" id="lostTip"></div>
-            </div>
-            <button class="btn" onclick="publishLost()">提交发布</button>
+            <h2>📢 发布信息</h2>
+            <div class="form-group"><label>信息类型</label><select id="lostType"><option>拾物</option><option>寻物</option><option>报修</option></select></div>
+            <div class="form-group"><label>标题</label><input id="lostTitle" placeholder="例：捡到校园卡 / 丢失耳机"></div>
+            <div class="form-group"><label>详细内容</label><textarea id="lostContent" rows="3" placeholder="填写物品名称、地点、特征等"></textarea></div>
+            <div class="form-group"><label>联系方式</label><input id="lostContact" placeholder="电话/微信/QQ"></div>
+            <button class="btn" onclick="publishLost()">发布信息</button>
         </div>
-
         <div class="card">
-            <h2>失物招领信息（公开浏览）</h2>
-            <div id="lostList">
-                <div class="msg-item">
-                    <p>捡到校园卡，地点：食堂一楼</p>
-                    <button class="btn btn-sm" onclick="contactUser()">联系对方</button>
-                </div>
-                <div class="msg-item">
-                    <p>丢失有线耳机，地点：教学楼2楼教室</p>
-                    <button class="btn btn-sm" onclick="contactUser()">联系对方</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>宿舍报修记录（公开浏览）</h2>
-            <div class="msg-item">3栋201 室内灯光损坏，已安排维修</div>
-            <div class="msg-item">5栋405 水龙头漏水，待维修</div>
+            <h2>🔍 信息列表</h2>
+            <div class="filter-bar"><button class="filter-btn active" onclick="filterLosts('all')">全部</button><button class="filter-btn" onclick="filterLosts('拾物')">拾物招领</button><button class="filter-btn" onclick="filterLosts('寻物')">失物寻找</button></div>
+            <div id="lostList" class="lost-list"></div>
         </div>
     </div>
-
     <div class="footer">校园小站 © 2026 版权所有</div>
     <script src="script.js"></script>
 </body>

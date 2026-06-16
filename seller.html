@@ -5,17 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>商家中心 - 校园小站</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
-<script>
-if(!checkLogin()){ needLogin(); }
-</script>
     <div class="top">
-        <h1>校园小站</h1>
+        <h1>🏫 校园小站</h1>
         <p>商家服务中心</p>
     </div>
-
     <div class="nav">
         <a href="index.html">首页</a>
         <a href="service.html">跑腿服务</a>
@@ -23,44 +18,15 @@ if(!checkLogin()){ needLogin(); }
         <a href="resource.html">资料共享</a>
         <a href="notice.html">便民公告</a>
         <a href="about.html">项目介绍</a>
-        <a href="javascript:logout();">退出登录</a>
         <a href="user.html">个人中心</a>
         <a href="seller.html" class="active">商家中心</a>
     </div>
-
     <div class="container">
-        <div class="card">
-            <h2>商家入驻</h2>
-            <p>校园打印店、餐饮、商超、驾校等均可申请入驻</p>
-            <button class="btn" onclick="applySeller()">立即申请入驻</button>
-        </div>
-
-        <div class="card">
-            <h2>商品/服务管理</h2>
-            <p>上架新品、编辑服务、下架商品</p>
-            <button class="btn" onclick="sellerManage()">进入管理后台</button>
-        </div>
-
-        <div class="card">
-            <h2>订单管理</h2>
-            <p>查看用户下单、处理订单、售后对接</p>
-            <button class="btn">订单列表</button>
-        </div>
-
-        <div class="card">
-            <h2>收益统计</h2>
-            <p>佣金、营业额、收入明细查询</p>
-            <button class="btn" onclick="lookProfit()">查看收益</button>
-        </div>
-
-        <div class="card">
-            <h2>商家规则</h2>
-            <p>1. 入驻需缴纳基础入驻费用</p>
-            <p>2. 平台按订单抽取固定佣金</p>
-            <p>3. 违规经营将取消入驻资格</p>
-        </div>
+        <div class="card"><h2>🏪 商家入驻</h2><p>校园打印店、餐饮、商超等均可申请入驻</p><button class="btn" onclick="applySeller()">立即申请入驻</button></div>
+        <div class="card"><h2>📦 商品/服务管理</h2><button class="btn" onclick="sellerManage()">进入管理后台</button></div>
+        <div class="card"><h2>📊 收益统计</h2><button class="btn" onclick="lookProfit()">查看收益</button></div>
+        <div class="card"><h2>📖 商家规则</h2><p>1. 入驻需缴纳基础入驻费用</p><p>2. 平台按订单抽取固定佣金</p><p>3. 违规经营将取消入驻资格</p></div>
     </div>
-
     <div class="footer">校园小站 © 2026 版权所有</div>
     <script src="script.js"></script>
 </body>

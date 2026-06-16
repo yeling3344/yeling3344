@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>二手交易 - 校园小站</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
     <div class="top">
-        <h1>校园小站</h1>
+        <h1>🏫 校园小站</h1>
         <p>二手教材 & 闲置物品交易</p>
     </div>
-
     <div class="nav">
         <a href="index.html">首页</a>
         <a href="service.html">跑腿服务</a>
@@ -20,38 +18,24 @@
         <a href="resource.html">资料共享</a>
         <a href="notice.html">便民公告</a>
         <a href="about.html">项目介绍</a>
-        <a href="login.html">登录/注册</a>
         <a href="user.html">个人中心</a>
         <a href="seller.html">商家中心</a>
     </div>
-
     <div class="container">
-        <div class="auth-tip">🔒 发布闲置、咨询卖家 需要登录账号</div>
-
         <div class="card">
-            <h2>发布闲置物品</h2>
-            <div class="form-item">
-                <textarea id="goodsInput" placeholder="格式：物品名称 + 价格 + 简介"></textarea>
-                <div class="tips" id="goodsTip"></div>
-            </div>
-            <button class="btn" onclick="publishGoods()">提交发布</button>
+            <h2>💰 发布闲置物品</h2>
+            <div class="form-group"><label>物品分类</label><select id="goodsCategory"><option>教材</option><option>电子</option><option>生活</option><option>其他</option></select></div>
+            <div class="form-group"><label>物品名称</label><input id="goodsTitle" placeholder="例：大一高数教材"></div>
+            <div class="form-group"><label>价格（元）</label><input id="goodsPrice" type="number" step="0.5" placeholder="例：15"></div>
+            <div class="form-group"><label>物品描述</label><textarea id="goodsDesc" rows="2" placeholder="成色、原价、使用情况..."></textarea></div>
+            <button class="btn" onclick="publishGoods()">发布商品</button>
         </div>
-
         <div class="card">
-            <h2>在售商品列表（公开浏览）</h2>
-            <div id="goodsList">
-                <div class="goods-item">
-                    <p>大一高数教材 | 15元 | 九成新，笔记完整</p>
-                    <button class="btn btn-sm" onclick="chatSeller()">咨询卖家</button>
-                </div>
-                <div class="goods-item">
-                    <p>宿舍收纳箱 | 10元 | 闲置转让，自提</p>
-                    <button class="btn btn-sm" onclick="chatSeller()">咨询卖家</button>
-                </div>
-            </div>
+            <h2>🛒 在售商品列表</h2>
+            <div class="filter-bar"><button class="filter-btn active" onclick="filterGoods('all')">全部</button><button class="filter-btn" onclick="filterGoods('教材')">教材</button><button class="filter-btn" onclick="filterGoods('电子')">电子</button><button class="filter-btn" onclick="filterGoods('生活')">生活</button></div>
+            <div id="goodsList" class="goods-list"></div>
         </div>
     </div>
-
     <div class="footer">校园小站 © 2026 版权所有</div>
     <script src="script.js"></script>
 </body>

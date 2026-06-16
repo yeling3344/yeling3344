@@ -1,340 +1,446 @@
-/* 全局样式重置 & 基础美化 */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-html, body {
-    height: 100%;
-    font-family: "Microsoft Yahei", "微软雅黑", Arial, sans-serif;
-    font-size: 14px;
-    color: #333;
-    /* 全局渐变背景 - 主美化项 */
-    background: linear-gradient(120deg, #e8f0fe 0%, #f0f5ff 50%, #f7f9ff 100%);
-    background-attachment: fixed; /* 背景固定，滚动不偏移 */
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
 }
 
-a {
-    text-decoration: none;
-    color: #333;
-}
-
-ul, ol, li {
-    list-style: none;
-}
-
-input, select, textarea, button {
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-}
-
-/* 头部标题栏 - 渐变+阴影美化 */
 .top {
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-    color: #ffffff;
-    padding: 35px 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    padding: 30px 20px;
     text-align: center;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-}
-.top h1 {
-    font-size: 34px;
-    margin-bottom: 10px;
-    font-weight: 500;
-    letter-spacing: 2px;
-}
-.top p {
-    font-size: 17px;
-    opacity: 0.92;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 
-/* 导航栏 - 磨砂玻璃+渐变 现代风格 */
+.top h1 {
+    font-size: 2rem;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.top p {
+    color: #666;
+    margin-top: 8px;
+}
+
 .nav {
     display: flex;
     flex-wrap: wrap;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(8px); /* 磨砂玻璃 */
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
-.nav a {
+
+.nav a, .nav span {
     flex: 1;
-    min-width: 100px;
+    min-width: 80px;
     text-align: center;
-    padding: 18px 0;
-    transition: all 0.35s ease;
-    position: relative;
-}
-.nav a:hover,
-.nav a.active {
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-    color: #fff;
+    padding: 14px 8px;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.85rem;
+    transition: all 0.3s;
 }
 
-/* 主体容器 */
+.nav a:hover, .nav a.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.nav span {
+    background: #f0f0ff;
+    color: #667eea;
+    font-weight: 500;
+}
+
 .container {
-    width: 90%;
     max-width: 1200px;
-    margin: 45px auto;
+    margin: 0 auto;
+    padding: 30px 20px;
 }
 
-/* 卡片模块 - 圆角+多层阴影+悬浮动效（核心美化） */
 .card {
-    background-color: #ffffff;
-    border-radius: 16px; /* 大圆角更柔和 */
-    padding: 28px;
-    margin-bottom: 28px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
-    transition: all 0.35s ease;
-    border: 1px solid rgba(230, 236, 248, 0.8);
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
 }
+
 .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.15);
+    transform: translateY(-3px);
 }
+
 .card h2 {
-    font-size: 21px;
-    color: #2563eb;
-    margin-bottom: 18px;
-    border-left: 5px solid #3b82f6;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    color: #333;
+    border-left: 4px solid #667eea;
     padding-left: 12px;
-    font-weight: 500;
 }
 
-/* 功能图标列表 */
-.func-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-    margin-top: 22px;
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
 }
-.func-item {
-    width: 22%;
-    min-width: 120px;
+
+.service-card {
+    background: linear-gradient(135deg, #f5f7fa, #fff);
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 20px 12px;
     text-align: center;
-    padding: 22px 15px;
-    background: linear-gradient(145deg, #f8faff, #f0f4fc);
-    border-radius: 12px;
     cursor: pointer;
-    transition: all 0.35s ease;
-    border: 1px solid #e6ecf8;
-}
-.func-item:hover {
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-    color: #fff;
-    transform: scale(1.03);
-}
-
-/* 表单通用样式 */
-.form-item {
-    margin: 16px 0;
-}
-.form-item label {
-    display: inline-block;
-    width: 100px;
+    transition: all 0.3s;
     font-weight: 500;
-    color: #444;
-}
-input, select, textarea {
-    padding: 10px 12px;
-    width: 320px;
-    border: 1px solid #d1d9e8;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    background: #fbfdff;
-}
-input:focus, select:focus, textarea:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-    background: #fff;
-}
-textarea {
-    resize: vertical;
-    min-height: 85px;
 }
 
-/* 渐变按钮 - 全局按钮美化 */
+.service-card:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-color: transparent;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #555;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: border 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+
 .btn {
     display: inline-block;
-    padding: 10px 26px;
-    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-    color: #fff;
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 30px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 3px 8px rgba(59, 130, 246, 0.2);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
 }
+
 .btn:hover {
-    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
     transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgba(59, 130, 246, 0.25);
+    box-shadow: 0 5px 15px rgba(102,126,234,0.4);
 }
+
 .btn-sm {
-    padding: 6px 14px;
-    font-size: 13px;
-    border-radius: 6px;
-}
-.btn-disable {
-    background: #b8c2d1;
-    cursor: not-allowed;
-    box-shadow: none;
-    transform: none !important;
+    padding: 6px 16px;
+    font-size: 12px;
 }
 
-/* 列表项 */
-.task-item, .goods-item, .msg-item, .file-item {
-    padding: 16px 0;
-    border-bottom: 1px solid #edf1f9;
-}
-.file-item {
-    cursor: pointer;
-    transition: color 0.25s;
-}
-.file-item:hover {
-    color: #2563eb;
+.btn-outline {
+    background: transparent;
+    border: 1px solid #667eea;
+    color: #667eea;
 }
 
-/* 页脚美化 */
-.footer {
+.btn-outline:hover {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #f56565, #ed64a6);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.task-list, .goods-list, .lost-list, .order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.task-item, .goods-item, .lost-item, .order-item {
+    background: #f8f9fa;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s;
+}
+
+.task-item:hover, .goods-item:hover, .lost-item:hover, .order-item:hover {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.task-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.task-badge {
+    display: inline-block;
+    background: #e9ecef;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    margin-left: 8px;
+}
+
+.task-meta {
+    font-size: 0.8rem;
+    color: #888;
+    margin: 8px 0;
+}
+
+.task-desc {
+    color: #555;
+    margin: 8px 0;
+}
+
+.task-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.login-wrap {
+    max-width: 450px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.tab-bar {
+    display: flex;
+    background: #f8f9fa;
+}
+
+.tab-item {
+    flex: 1;
     text-align: center;
-    padding: 35px;
-    color: #64748b;
-    margin-top: 60px;
-    border-top: 1px solid rgba(224, 230, 242, 0.7);
-    background: rgba(255, 255, 255, 0.4);
+    padding: 16px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
 }
 
-/* 弹窗遮罩 & 弹窗美化 */
-.mask {
+.tab-item.active {
+    background: white;
+    color: #667eea;
+    border-bottom: 3px solid #667eea;
+}
+
+.login-box, .reg-box {
+    padding: 30px;
+    display: none;
+}
+
+.login-box.active, .reg-box.active {
+    display: block;
+}
+
+.input-item {
+    margin-bottom: 20px;
+}
+
+.input-item input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.sub-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+}
+
+.empty-msg {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    background: #f8f9fa;
+    border-radius: 16px;
+}
+
+#toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 40px;
+    font-size: 14px;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.modal {
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(15, 23, 42, 0.55);
-    display: none;
-    z-index: 999;
-    backdrop-filter: blur(2px);
-}
-.popup {
-    width: 440px;
-    background-color: #fff;
-    padding: 35px;
-    border-radius: 16px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
-}
-.popup h3 {
-    color: #2563eb;
-    margin-bottom: 18px;
-    font-size: 19px;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
 }
 
-/* 错误提示文字 */
-.tips {
-    color: #ef4444;
-    font-size: 13px;
-    margin-top: 6px;
-    display: none;
+.modal-content {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
 }
 
-/* 登录注册模块 美化 */
-.login-wrap {
-    width: 440px;
-    margin: 65px auto;
-    background-color: #fff;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    border: 1px solid #e6ecf8;
-}
-.tab-bar {
+.modal-buttons {
     display: flex;
-    background: #f8faff;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 24px;
 }
-.tab-item {
-    flex: 1;
-    text-align: center;
-    padding: 20px 0;
-    font-size: 16px;
+
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 30px;
     cursor: pointer;
-    border-bottom: 3px solid transparent;
-    transition: 0.3s;
+    transition: all 0.3s;
 }
-.tab-item.active {
-    color: #2563eb;
-    border-bottom: 3px solid #3b82f6;
-    background: #fff;
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
 }
-.login-box, .reg-box {
-    padding: 32px;
-    display: none;
+
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
-.login-box.active, .reg-box.active {
-    display: block;
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
 }
-.input-item {
-    margin: 20px 0;
+
+.file-item:hover {
+    background: #e9ecef;
 }
-.input-item input {
-    width: 100%;
-    padding: 13px 12px;
-    border-radius: 8px;
+
+.file-info {
+    flex: 1;
 }
-.sub-btn {
-    width: 100%;
-    padding: 13px;
-    font-size: 16px;
-    margin-top: 12px;
-    border-radius: 8px;
+
+.file-name {
+    font-weight: 500;
 }
-.tip-text {
+
+.file-meta {
+    font-size: 12px;
+    color: #888;
+}
+
+.profile-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 20px;
+    padding: 30px;
     text-align: center;
-    margin-top: 18px;
-    font-size: 14px;
-    color: #64748b;
+    margin-bottom: 24px;
 }
 
-/* 权限提示 */
-.auth-tip {
-    color: #ef4444;
-    font-size: 14px;
-    margin: 12px 0;
-    padding-left: 8px;
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
-/* 移动端自适应（上线必备，优化手机端显示） */
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.8rem;
+}
+
 @media (max-width: 768px) {
-    .nav a {
-        flex-basis: 33%;
-        padding: 15px 0;
-    }
-    .func-item {
-        width: 45%;
-    }
-    input, select, textarea {
-        width: 100%;
-    }
-    .login-wrap {
-        width: 92%;
-    }
-    .popup {
-        width: 92%;
-        padding: 25px;
-    }
-    .top h1 {
-        font-size: 28px;
-    }
-    .container {
-        margin: 30px auto;
-    }
-    .card {
-        padding: 20px;
-    }
+    .container { padding: 20px 15px; }
+    .card { padding: 18px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .service-card { padding: 14px 8px; font-size: 0.85rem; }
+    .nav a, .nav span { min-width: 70px; padding: 10px 5px; font-size: 0.75rem; }
 }
